@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Phan Quốc Chiến — Kỹ sư Cơ điện tử · Robotics · Thiết bị đeo y sinh</title>
-<meta name="description" content="Phan Quốc Chiến (Chien Quoc Phan), sinh viên Kỹ thuật Cơ điện tử tại HUST, Product tại VolNexus, sáng lập ReTrack — hệ thống theo dõi phục hồi chức năng.">
+<title>Phan Quốc Chiến — Sinh viên Cơ điện tử HUST · Founder ReTrack</title>
+<meta name="description" content="Phan Quốc Chiến, sáng lập ReTrack, Engineer tại VolNexus và sinh viên Kỹ thuật Cơ điện tử tại HUST. Thiết bị đeo y sinh, robotics và hệ thống nhúng.">
 <meta property="og:type" content="profile">
-<meta property="og:title" content="Phan Quốc Chiến — Cơ điện tử · Robotics · Thiết bị đeo y sinh">
-<meta property="og:description" content="Product tại VolNexus, sáng lập ReTrack, sinh viên Cơ điện tử HUST.">
+<meta property="og:title" content="Phan Quốc Chiến — Founder ReTrack · Engineer tại VolNexus">
+<meta property="og:description" content="Sáng lập ReTrack, Engineer tại VolNexus và sinh viên Kỹ thuật Cơ điện tử tại HUST.">
 <meta property="og:image" content="https://chien-phan-portfolio-updated.vercel.app/assets/og.jpg">
 <meta property="og:url" content="https://chien-phan-portfolio-updated.vercel.app/">
 <meta name="theme-color" content="#060f17">
@@ -18,7 +18,7 @@
 <style>
 :root{
  --bg:#060f17;--bg2:#0a1822;--panel:#0d1f2c;--panel2:#112938;
- --ink:#e9f1f4;--mute:#8fa3b0;--dim:#5d7282;--line:rgba(233,241,244,.1);--line2:rgba(233,241,244,.18);
+ --ink:#e9f1f4;--mute:#a6bac6;--dim:#8199aa;--line:rgba(233,241,244,.1);--line2:rgba(233,241,244,.18);
  --teal:#2fd6c6;--teal-d:#17a6b5;--amber:#ffbf5e;
  --f1:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif;
  --f2:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -52,6 +52,7 @@ html[lang=vi] [data-lang=en],html[lang=en] [data-lang=vi]{display:none!important
 .pre-line{width:min(420px,70vw);height:40px;color:var(--teal)}
 .pre-line path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pre-name{color:var(--mute)}
+@media(max-width:900px){.js .preloader{display:none}}
 
 /* ---------- chrome ---------- */
 .progress{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--teal);transform-origin:0 50%;transform:scaleX(0);z-index:60}
@@ -72,7 +73,15 @@ header.nav.solid{background:rgba(6,15,23,.78);backdrop-filter:blur(12px);-webkit
 .lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .menu-toggle{display:none;border:1px solid var(--line2);border-radius:999px;background:none;color:var(--ink);padding:7px 14px;font:500 14px var(--f2);cursor:pointer}
 @media(max-width:900px){
- .menu-toggle{display:inline-flex}
+ header.nav.hide{transform:none}
+ .menu-toggle,.lang button{min-height:44px;min-width:44px}
+ .menu-toggle{display:inline-flex;align-items:center;justify-content:center;padding:5px 10px}
+ .nav .wrap{gap:8px}
+ .nav-right{gap:6px}
+ .lang{padding:2px}
+ .lang button{padding:3px 6px}
+ .brand{gap:6px;font-size:15px}
+ .brand i{width:27px;height:27px;flex:none}
  .nav nav{position:fixed;inset:66px 0 auto 0;background:rgba(6,15,23,.97);border-bottom:1px solid var(--line);padding:10px var(--gut) 20px;display:none}
  .nav nav.open{display:block}
  .nav ul{flex-direction:column}
@@ -106,6 +115,7 @@ header.nav.solid{background:rgba(6,15,23,.78);backdrop-filter:blur(12px);-webkit
 .lead{color:var(--mute);margin:0}
 .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
 .btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font:600 15px var(--f2);text-decoration:none;border:1px solid var(--teal);background:var(--teal);color:#04141c;overflow:hidden;cursor:pointer}
+.btn{min-height:44px}
 .btn svg{width:16px;height:16px;transition:transform .35s}
 .btn:hover svg{transform:translateX(4px) rotate(-45deg)}
 .btn.alt{background:none;color:var(--ink);border-color:var(--line2)}
@@ -131,11 +141,22 @@ header.nav.solid{background:rgba(6,15,23,.78);backdrop-filter:blur(12px);-webkit
 .scroll-hint::after{content:"";width:1px;height:56px;background:linear-gradient(var(--teal),transparent);animation:drip 2s infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 @media(max-width:900px){
- .hero{padding-top:96px}
- .hero .wrap{grid-template-columns:1fr;align-items:start}
- .photo{justify-self:start;max-width:300px;order:-1}
- .badge{left:auto;right:-12px;bottom:40px;max-width:220px}
- .hero-sub{grid-template-columns:1fr}
+ .hero{min-height:auto;padding-top:88px}
+ .hero .wrap{grid-template-columns:1fr;align-items:start;gap:24px}
+ .hero-kicker{margin-bottom:16px}
+ .hero h1{font-size:clamp(43px,13vw,96px);margin-bottom:20px}
+ .hero .btns{margin-top:20px;gap:8px}
+ .hero .btn{padding:10px 15px}
+ .photo{justify-self:start;max-width:min(160px,44vw);margin-left:3px}
+ .photo-corners{inset:-5px}
+ .photo-cap{font-size:10px;letter-spacing:.04em;margin:8px 0 0}
+ .badge{left:calc(100% - 18px);bottom:42px;width:132px;max-width:none;gap:6px;padding:7px}
+ .badge i{width:25px;height:25px}
+ .badge i svg{width:16px;height:16px}
+ .badge b{font-size:12px}
+ .badge span{font-size:10.5px}
+ .hero-sub{grid-template-columns:1fr;gap:8px}
+ .trace{height:45px;margin-top:16px}
  .scroll-hint{display:none}
 }
 
@@ -156,7 +177,6 @@ h3{font:700 clamp(20px,2vw,24px)/1.25 var(--f1);margin:0;letter-spacing:-.01em}
 
 /* about */
 .statement{font:600 clamp(26px,3.6vw,50px)/1.18 var(--f1);letter-spacing:-.02em;margin:0 0 clamp(48px,7vw,90px);max-width:24ch}
-.statement .w{display:inline-block}
 .statement .k{color:var(--teal)}
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3vw,34px);position:relative;overflow:hidden}
@@ -220,46 +240,57 @@ ul.pts li::before{content:"";position:absolute;left:0;top:.72em;width:10px;heigh
 @media(max-width:900px){.res-card{grid-template-columns:1fr}}
 
 /* projects */
-.projects{padding-bottom:clamp(90px,12vw,160px)}
-.h-track{display:grid;gap:22px}
-.h-intro p{color:var(--mute);max-width:40ch;margin:0}
-.h-hint{display:none}
-.proj{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px);background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:clamp(24px,3.4vw,44px);overflow:hidden}
-.proj-no{font:800 clamp(64px,8vw,120px)/.8 var(--f1);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px var(--line2)}
-.proj-body{display:flex;flex-direction:column;justify-content:space-between;gap:28px}
-.proj h3{font-size:clamp(28px,3.4vw,46px);line-height:1.05;letter-spacing:-.03em;margin-bottom:14px}
-.proj p{color:var(--mute);margin:0;max-width:34ch}
-.tags{display:flex;gap:8px;flex-wrap:wrap}
-.proj-vis{position:relative;border-radius:16px;background:radial-gradient(circle at 50% 40%,rgba(47,214,198,.16),transparent 65%),var(--bg2);border:1px solid var(--line);display:grid;place-items:center;min-height:280px;overflow:hidden}
-.proj-vis svg{width:82%;height:auto;color:var(--teal);overflow:visible}
-.proj-vis svg .s{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.proj-vis svg .f{fill:currentColor}
-.proj-vis svg .m{fill:none;stroke:var(--mute);stroke-width:1.5;stroke-linecap:round;opacity:.6}
-.h-mode .projects{padding:0}
-.h-mode .h-pin{height:100vh;display:flex;align-items:center;overflow:hidden}
-.h-mode .h-track{max-width:none;margin:0;width:max-content;display:flex;gap:28px;padding:0 var(--gut);align-items:stretch;will-change:transform}
-.h-mode .h-intro{flex:none;width:min(440px,34vw);display:flex;flex-direction:column;justify-content:center}
-.h-mode .h-intro .sec-head{grid-template-columns:1fr;margin-bottom:28px}
-.h-mode .h-intro .sec-num{padding:0}
-.h-mode .h-hint{display:flex;align-items:center;gap:12px;color:var(--dim);margin-top:34px}
-.h-mode .h-hint i{width:60px;height:1px;background:var(--dim);position:relative;overflow:hidden}
-.h-mode .h-hint i::after{content:"";position:absolute;inset:0;background:var(--teal);animation:slide 1.8s infinite}
-@keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
-.h-mode .proj{flex:none;width:min(860px,68vw);height:min(560px,72vh)}
-.h-mode .h-end{flex:none;width:1px}
-@media(max-width:700px){.proj{grid-template-columns:1fr}.proj-vis{min-height:220px}}
+.case-study{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,46px)}
+.case-head{display:flex;align-items:start;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;margin-bottom:26px}
+.case-head h3{font-size:clamp(42px,6vw,70px);line-height:1;letter-spacing:-.04em}
+.case-lead{color:var(--ink);font-size:clamp(16px,2vw,22px);margin:10px 0 0}
+.case-role{color:var(--teal);margin:0;font-weight:600;font-size:15px;padding-top:6px}
+.case-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(22px,4vw,55px)}
+.case-story,.case-media{min-width:0}
+.case-story{display:grid;gap:18px;align-content:start}
+.case-study h4{font:700 17px/1.3 var(--f1);margin:0 0 6px}
+.case-story p,.case-results p{color:var(--mute);margin:0}
+.hardware-views{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.hardware-views figure{min-width:0;margin:0}
+.hardware-views figcaption{color:var(--mute);font-size:13px;margin:6px 0 0}
+.hardware-shot{display:block;position:relative;overflow:hidden;aspect-ratio:1.46;background:var(--bg2);border:1px solid var(--line);border-radius:12px}
+.hardware-shot img{position:absolute;max-width:none;height:auto}
+.pcb-shot img{width:260%;left:-47%;bottom:0}
+.wearable-shot img{width:365%;left:-165%;bottom:-40%}
+.case-flow{display:grid;gap:9px;margin:10px 0 0;padding:0;list-style:none;counter-reset:flow}
+.case-flow li{position:relative;padding:9px 10px 9px 41px;background:var(--bg2);border:1px solid var(--line);border-radius:9px;counter-increment:flow}
+.case-flow li::before{content:counter(flow);position:absolute;left:11px;top:11px;color:var(--teal);font:500 12px var(--f3);border:1px solid var(--line2);border-radius:50%;width:19px;height:19px;display:grid;place-items:center}
+.case-flow strong,.case-flow span{display:block;font-size:13px;line-height:1.45}
+.case-flow span{color:var(--mute)}
+.case-results{margin-top:24px;padding-top:18px;border-top:1px solid var(--line2)}
+.case-links{display:flex;gap:4px 20px;flex-wrap:wrap;margin-top:9px}
+.case-links a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+.disclosure{margin-top:18px}
+.disclosure summary{display:inline-flex;align-items:center;gap:9px;min-height:44px;cursor:pointer;border:1px solid var(--line2);border-radius:999px;color:var(--ink);padding:7px 15px;list-style:none;font-size:14px;font-weight:600}
+.disclosure summary::-webkit-details-marker{display:none}
+.disclosure summary::after{content:"";width:7px;height:7px;border:solid var(--teal);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.disclosure[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.disclosure summary:hover{border-color:var(--teal)}
+.disclosure summary:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.disclosure:not([open]) summary .less-label,.disclosure[open] summary .more-label{display:none}
+.disclosure > :not(summary){margin-top:16px}
+.secondary-projects{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.secondary-projects article{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.secondary-projects p{margin:6px 0 0;color:var(--mute)}
+.secondary-projects .project-tech{color:var(--teal);font-size:13px}
+@media(max-width:700px){
+ .case-grid,.secondary-projects{grid-template-columns:1fr}
+ .case-head{gap:7px;margin-bottom:19px}
+ .case-role{padding-top:0}
+}
 
 /* awards */
 .awards-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
 .awards-head p{color:var(--mute);max-width:38ch;margin:0 0 clamp(40px,6vw,72px)}
-.awards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.awards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .award{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:border-color .35s}
 .award:hover{border-color:rgba(47,214,198,.4)}
-.award.feat{grid-column:span 2;grid-row:span 2}
-.award.wide{grid-column:span 2}
 .award-media{position:relative;display:block;width:100%;padding:0;border:0;background:var(--bg2);cursor:zoom-in;overflow:hidden;aspect-ratio:4/3}
-.award.feat .award-media{aspect-ratio:auto;flex:1;min-height:300px}
-.award.wide .award-media{aspect-ratio:16/8}
 .award-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .award:hover .award-media img{transform:scale(1.06)}
 .award-media .zoom{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;background:rgba(6,15,23,.7);display:grid;place-items:center;color:#fff;opacity:0;transform:scale(.7);transition:.35s}
@@ -268,11 +299,16 @@ ul.pts li::before{content:"";position:absolute;left:0;top:.72em;width:10px;heigh
 .award-yr{position:absolute;left:14px;top:14px;padding:5px 11px;border-radius:999px;background:var(--amber);color:#1a1204;font:600 12.5px var(--f3);letter-spacing:.06em}
 .award-txt{padding:18px 20px 22px}
 .award-txt b{display:block;font:700 17px/1.3 var(--f1);letter-spacing:-.01em}
-.award.feat .award-txt b{font-size:clamp(22px,2.4vw,30px);line-height:1.15}
 .award-txt span{display:block;margin-top:6px;color:var(--mute);font-size:14.5px}
 .award-txt .rank{display:inline-block;color:var(--amber);font:500 12px var(--f3);letter-spacing:.1em;text-transform:uppercase;margin:0 0 8px}
-@media(max-width:1000px){.awards{grid-template-columns:1fr 1fr}.award.feat{grid-row:auto}.award.feat .award-media{aspect-ratio:16/10;flex:none;min-height:0}}
-@media(max-width:600px){.awards{grid-template-columns:1fr}.award.feat,.award.wide{grid-column:auto}.award.wide .award-media{aspect-ratio:4/3}}
+.award-year{display:grid;place-items:center;aspect-ratio:4/3;background:var(--bg2);color:var(--amber);font:800 clamp(28px,6vw,58px) var(--f1)}
+@media(max-width:900px){.awards{grid-template-columns:1fr 1fr;gap:12px}}
+@media(max-width:600px){
+ .award{border-radius:14px}
+ .award-txt{padding:12px}
+ .award-txt b{font-size:16px}
+ .award-txt span{font-size:13px}
+}
 
 /* lightbox */
 dialog.lb{border:0;padding:0;background:none;max-width:min(1100px,92vw);max-height:90vh;color:var(--ink)}
@@ -282,7 +318,7 @@ dialog.lb p{text-align:center;margin:14px 0 0;color:var(--mute)}
 dialog.lb button{position:fixed;right:22px;top:18px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line2);background:var(--panel);color:var(--ink);font-size:22px;cursor:pointer}
 
 /* press */
-.outlets{display:flex;flex-wrap:wrap;gap:10px 34px;color:var(--dim);margin:0 0 34px;font-size:14px}
+.outlets{display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--mute);margin:0 0 20px;font-size:13px}
 .press-feat{display:block;position:relative;text-decoration:none;color:var(--ink);background:linear-gradient(135deg,rgba(47,214,198,.14),rgba(47,214,198,.02) 60%),var(--panel);border:1px solid rgba(47,214,198,.28);border-radius:24px;padding:clamp(24px,4vw,48px);margin-bottom:28px;overflow:hidden}
 .press-feat::after{content:"\201C";position:absolute;right:clamp(10px,3vw,40px);top:-.18em;font:800 clamp(160px,22vw,300px)/1 var(--f1);color:rgba(47,214,198,.08);pointer-events:none}
 .pf-top{display:flex;justify-content:space-between;color:var(--teal)}
@@ -318,8 +354,6 @@ dialog.lb button{position:fixed;right:22px;top:18px;width:46px;height:46px;borde
 .team-band figcaption{position:absolute;left:clamp(20px,3vw,40px);bottom:clamp(20px,3vw,36px);right:20px;z-index:1}
 .team-band figcaption .mono{color:var(--teal);display:block;margin-bottom:8px}
 .team-band figcaption b{font:800 clamp(26px,4vw,54px)/1.05 var(--f1);letter-spacing:-.03em}
-.photo-vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
-.vis-tag{position:absolute;left:14px;bottom:14px;padding:6px 10px;border-radius:8px;background:rgba(6,15,23,.75);color:var(--teal)}
 .res-right{display:grid;gap:16px}
 .res-photo{margin:0;border-radius:20px;overflow:hidden;aspect-ratio:16/10;border:1px solid var(--line)}
 .res-photo img{width:100%;height:115%;object-fit:cover;object-position:50% 40%}
@@ -341,7 +375,17 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px;color:var(--dim);fon
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{color:var(--mute);text-decoration:none}
 footer a:hover{color:var(--teal)}
-@media(max-width:600px){.mail{padding:12px 18px 12px 12px;border-radius:24px}}
+@media(max-width:600px){
+ section{padding-block:54px}
+ .sec-head{margin-bottom:24px}
+ .awards-head p{margin-bottom:20px}
+ .team-band{height:clamp(160px,48vw,240px);margin-bottom:16px}
+ .press-feat{padding:18px;margin-bottom:16px}
+ .pf-quote{margin:16px 0}
+ .contact-big{margin-bottom:25px}
+ .contact-meta{margin-top:24px}
+ .mail{padding:12px;border-radius:20px}
+}
 </style>
 </head>
 <body>
@@ -382,12 +426,12 @@ footer a:hover{color:var(--teal)}
   <p class="hero-kicker mono h-in"><span class="dot"></span><span data-en="Mechatronics · Robotics · Wearable biomedical">Cơ điện tử · Robotics · Thiết bị đeo y sinh</span></p>
   <h1 aria-label="Phan Quốc Chiến"><span class="ln" aria-hidden="true">Phan Quốc</span><span class="ln" aria-hidden="true">Chiến</span></h1>
   <div class="hero-sub">
-   <p class="role h-in" data-en="Mechatronics engineering student<br>Product @ VolNexus">Sinh viên Cơ điện tử<br>Product @ VolNexus</p>
+   <p class="role h-in" data-en="Founder, ReTrack<br>Engineer @ VolNexus<br>Mechatronics student, HUST">Founder ReTrack<br>Engineer @ VolNexus<br>SV Cơ điện tử HUST</p>
    <p class="lead h-in" data-en="From autonomous robots and wearable health devices to EV charging, I want to turn ideas into things people can use.">Từ robot tự hành, thiết bị đeo y sinh đến giải pháp sạc xe điện, mình muốn biến ý tưởng thành sản phẩm dùng được ngoài đời.</p>
   </div>
   <div class="btns h-in">
    <a class="btn magnetic" href="#contact"><span data-en="Contact me">Liên hệ</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-   <a class="btn alt magnetic" href="#awards"><span data-en="View achievements">Xem thành tích</span></a>
+   <a class="btn alt magnetic" href="assets/phan-quoc-chien-cv-vi.pdf" data-en-href="assets/phan-quoc-chien-cv-en.pdf" download><span data-en="Download CV">Tải CV</span></a>
   </div>
  </div>
  <figure class="photo">
@@ -417,7 +461,7 @@ footer a:hover{color:var(--teal)}
    <p class="edu-school" style="color:var(--ink)" data-en="Hanoi University of Science and Technology (HUST)">Đại học Bách khoa Hà Nội (HUST)</p>
    <p data-en="Mechatronics Engineering">Kỹ thuật Cơ điện tử</p>
    <div class="edu-meta"><span class="pill t">2023 — <span data-en="present">nay</span></span></div>
-   <p class="about-note" data-en="I study Mechatronics at HUST and shape product strategy at VolNexus.">Hiện mình học Cơ điện tử tại HUST và định hình chiến lược sản phẩm tại VolNexus.</p>
+   <p class="about-note" data-en="I study Mechatronics Engineering at HUST, founded ReTrack and work as an Engineer at VolNexus.">Mình học Kỹ thuật Cơ điện tử tại HUST, sáng lập ReTrack và hiện là Engineer tại VolNexus.</p>
   </div>
   <div class="card rv">
    <span class="mono" data-en="Skills">Kỹ năng</span>
@@ -448,7 +492,7 @@ footer a:hover{color:var(--teal)}
  <ol class="tl-list">
   <li class="tl-item"><span class="tl-dot"></span><div class="tl-card">
    <span class="yr mono">2026 — <span data-en="present">nay</span></span>
-   <h3>Product</h3><p class="org" data-en="VolNexus Energy Technology Joint Stock Company">Công ty Cổ phần Công nghệ Năng lượng VolNexus</p>
+   <h3>Engineer</h3><p class="org" data-en="VolNexus Energy Technology Joint Stock Company">Công ty Cổ phần Công nghệ Năng lượng VolNexus</p>
    <ul class="pts">
     <li data-en="Shaping product strategy and roadmaps for smart EV charging stations, energy management in industrial parks, and solar power solutions.">Định hình chiến lược và lộ trình sản phẩm cho các giải pháp trạm sạc xe điện thông minh, quản lý điện năng khu công nghiệp và điện mặt trời.</li>
     <li data-en="Working on BESS integration and Dynamic Load Management systems.">Làm việc với tích hợp BESS và hệ thống Dynamic Load Management.</li>
@@ -463,6 +507,11 @@ footer a:hover{color:var(--teal)}
   <li class="tl-item"><span class="tl-dot"></span><div class="tl-card">
    <span class="yr mono">2024 — 2026</span>
    <h3 data-en="Researcher — Komlab">Nghiên cứu viên — Komlab</h3><p class="org" data-en="Biomedical engineering research lab, SME, HUST">Phòng thí nghiệm nghiên cứu cơ y sinh, SME, HUST</p>
+   <ul class="pts">
+    <li data-en="Researched wearable IMU sensing for post-stroke movement assessment.">Nghiên cứu ứng dụng cảm biến IMU đeo trên người để đánh giá vận động sau đột quỵ.</li>
+    <li data-en="Designed prototype PCBs and helped validate the system and analyse motion data.">Thiết kế PCB cho phần cứng mẫu, tham gia kiểm chứng hệ thống và phân tích dữ liệu chuyển động.</li>
+    <li data-en="Co-authored a paper on IMU-based rehabilitation assessment at ICHST 2025.">Đồng tác giả bài nghiên cứu về đánh giá phục hồi chức năng bằng IMU tại ICHST 2025.</li>
+   </ul>
   </div></li>
   <li class="tl-item"><span class="tl-dot"></span><div class="tl-card">
    <span class="yr mono">2023 — 2024</span>
@@ -493,48 +542,79 @@ footer a:hover{color:var(--teal)}
 </div></section>
 
 <!-- ================= PROJECTS ================= -->
-<section id="projects" class="projects"><div class="h-pin"><div class="h-track wrap">
- <div class="h-intro">
-  <div class="sec-head"><span class="sec-num mono">04 /</span><span class="mask"><h2 data-en="Projects">Dự án</h2></span><div class="rule"></div></div>
-  <p data-en="From health-tech wearables to autonomous vehicles and industrial automation.">Từ thiết bị đeo y tế đến phương tiện tự hành và tự động hóa công nghiệp.</p>
-  <div class="h-hint mono"><i></i><span data-en="Keep scrolling">Cuộn tiếp</span></div>
- </div>
- <article class="proj">
-  <div class="proj-body">
-   <span class="proj-no">01</span>
-   <div><h3>ReTrack</h3><p data-en="Wearable rehabilitation system for post-stroke monitoring. Built by the BioTrackers team, led by Chiến — champion of Youth Innovation 2025, covered by VnExpress, Tuổi Trẻ and VTV.">Hệ thống đeo hỗ trợ theo dõi phục hồi chức năng sau đột quỵ. Sản phẩm của đội BioTrackers do Chiến làm trưởng nhóm — Quán quân Sáng tạo trẻ 2025, được VnExpress, Tuổi Trẻ, VTV đưa tin.</p></div>
-   <div class="tags"><span class="pill t">Wearable</span><span class="pill">IMU · EMG · ECG</span><span class="pill">Healthcare</span></div>
+<section id="projects" class="projects"><div class="wrap">
+ <div class="sec-head"><span class="sec-num mono">04 /</span><span class="mask"><h2 data-en="Projects">Dự án</h2></span><div class="rule"></div></div>
+ <article class="case-study" id="retrack" aria-labelledby="retrack-title">
+  <header class="case-head">
+   <div>
+    <h3 id="retrack-title">ReTrack</h3>
+    <p class="case-lead" data-en="Wearable monitoring for lower-limb rehabilitation after stroke.">Thiết bị đeo theo dõi phục hồi chi dưới sau đột quỵ.</p>
+   </div>
+   <p class="case-role" data-en="Founder · BioTrackers team lead">Founder · Trưởng nhóm BioTrackers</p>
+  </header>
+
+  <div class="case-grid">
+   <div class="case-story">
+    <div>
+     <h4 data-en="Problem">Vấn đề</h4>
+     <p data-en="Manual assessments provide snapshots of progress. The team wanted to record movement and muscle activity during each rehabilitation session.">Đánh giá thủ công chỉ ghi lại tiến triển tại từng thời điểm. Nhóm muốn ghi nhận chuyển động và hoạt động cơ trong mỗi buổi tập phục hồi.</p>
+    </div>
+    <div>
+     <h4 data-en="Solution">Giải pháp</h4>
+     <p data-en="Wearable modules collect motion, muscle activity and heart signals. The system brings these readings together so the rehabilitation team can review exercise sessions over time.">Các mô-đun đeo thu thập tín hiệu chuyển động, hoạt động cơ và tim mạch. Hệ thống tổng hợp các tín hiệu để đội ngũ phục hồi chức năng theo dõi diễn biến qua các buổi tập.</p>
+    </div>
+    <div>
+     <h4 data-en="My contribution">Phần mình phụ trách</h4>
+     <p data-en="I founded ReTrack, coordinated the five-person BioTrackers team and led the hardware design and wearable integration. I also worked with clinicians to evaluate the prototype.">Mình sáng lập ReTrack, điều phối đội BioTrackers gồm 5 thành viên, phụ trách thiết kế phần cứng và tích hợp thiết bị đeo. Mình cũng phối hợp với các bác sĩ để đánh giá nguyên mẫu.</p>
+    </div>
+   </div>
+
+   <div class="case-media">
+    <div class="hardware-views">
+     <figure>
+      <a href="assets/photos/anhthietbi.jpg" class="hardware-shot pcb-shot"><img src="assets/photos/anhthietbi.jpg" width="2048" height="1538" loading="lazy" alt="Xem ảnh gốc của các bo mạch ReTrack" data-en-alt="View the original photo of ReTrack circuit boards"></a>
+      <figcaption data-en="Prototype circuit boards">Bo mạch nguyên mẫu</figcaption>
+     </figure>
+     <figure>
+      <a href="assets/photos/anhthietbi.jpg" class="hardware-shot wearable-shot"><img src="assets/photos/anhthietbi.jpg" width="2048" height="1538" loading="lazy" alt="Xem ảnh gốc của mô-đun và dây đeo ReTrack" data-en-alt="View the original photo of ReTrack modules and a wearable strap"></a>
+      <figcaption data-en="Wearable module and strap">Mô-đun và dây đeo</figcaption>
+     </figure>
+    </div>
+    <h4 data-en="System overview">Sơ đồ hệ thống</h4>
+    <ol class="case-flow">
+     <li><strong data-en="Wearable sensors">Cảm biến đeo</strong><span>IMU · EMG · ECG</span></li>
+     <li><strong data-en="Signal processing">Xử lý tín hiệu</strong><span data-en="Motion, muscle and heart data">Dữ liệu vận động, cơ và tim</span></li>
+     <li><strong data-en="Progress review">Theo dõi tiến triển</strong><span data-en="Review data across exercise sessions">Đối chiếu dữ liệu qua các buổi tập</span></li>
+    </ol>
+   </div>
   </div>
-  <div class="proj-vis photo-vis"><img src="assets/photos/anhthietbi.jpg" loading="lazy" alt="Bộ thiết bị ReTrack: các module cảm biến, bo mạch và dây đeo trưng bày tại triển lãm" data-en-alt="ReTrack hardware: sensor modules, circuit boards and straps on display"><span class="vis-tag mono">ReTrack · hardware</span></div>
- </article>
- <article class="proj">
-  <div class="proj-body">
-   <span class="proj-no">02</span>
-   <div><h3 data-en="Autonomous River Cleaning Boat">Thuyền tự hành dọn rác trên sông</h3><p data-en="Unmanned waste collection system.">Hệ thống thu gom rác không người lái.</p></div>
-   <div class="tags"><span class="pill t">Autonomous</span><span class="pill">Robotics</span><span class="pill" data-en="Environment">Môi trường</span></div>
+
+  <div class="case-results">
+   <h4 data-en="Prototype evaluation and results">Thử nghiệm và kết quả</h4>
+   <p data-en="The team checked the prototype's measurements at Vinmec's Motion Lab and tested it in rehabilitation sessions at Hai Duong Rehabilitation Hospital. ReTrack won first prize in the healthcare track at National SV-Startup 2026 and won HUST's 2025 Youth Innovation competition.">Nhóm kiểm chứng khả năng đo của nguyên mẫu tại Motion Lab của Vinmec và thử nghiệm thiết bị tại Bệnh viện Phục hồi chức năng Hải Dương. ReTrack đạt Giải Nhất bảng Y tế tại SV-Startup Quốc gia 2026 và Quán quân Sáng tạo trẻ 2025 của HUST.</p>
+   <div class="case-links">
+    <a href="https://hust.edu.vn/vi/news/khoa-hoc-cong-nghe-dmst/khoi-nghiep-de-chua-lanh-1-655878.html" target="_blank" rel="noopener" data-en="Read the HUST project profile">Xem bài giới thiệu của HUST</a>
+    <a href="https://vnexpress.net/sinh-vien-sang-che-he-thong-phuc-hoi-cho-nguoi-dot-quy-gia-100-trieu-dong-4998377.html" target="_blank" rel="noopener" data-en="Read about the prototype trials">Đọc về thử nghiệm nguyên mẫu</a>
+   </div>
   </div>
-  <div class="proj-vis" aria-hidden="true"><svg viewBox="0 0 320 240">
-   <path class="m radar" d="M160 60a30 30 0 0 1 30 30M160 40a50 50 0 0 1 50 50M160 20a70 70 0 0 1 70 70"/>
-   <path class="s" d="M160 60v50M140 110h40l6-20h-52z"/>
-   <path class="s" d="M70 130h180l-24 34H94z"/>
-   <path class="s wave" d="M20 180c20-10 40-10 60 0s40 10 60 0 40-10 60 0 40 10 60 0 40-10 40-4"/>
-   <path class="m wave2" d="M20 202c20-8 40-8 60 0s40 8 60 0 40-8 60 0 40 8 60 0 40-8 40-4"/>
-  </svg></div>
  </article>
- <article class="proj">
-  <div class="proj-body">
-   <span class="proj-no">03</span>
-   <div><h3 data-en="Automated Workpiece Feeder Machine">Máy cấp phôi tự động</h3><p data-en="Industrial automation system.">Hệ thống tự động hóa công nghiệp.</p></div>
-   <div class="tags"><span class="pill t">Automation</span><span class="pill">Industrial</span><span class="pill">PLC · Mechanics</span></div>
+
+ <details class="disclosure">
+  <summary data-en="Other engineering projects">Dự án kỹ thuật khác</summary>
+  <div class="secondary-projects">
+   <article>
+    <h3 data-en="Autonomous river-cleaning boat">Thuyền tự hành dọn rác trên sông</h3>
+    <p data-en="An unmanned boat project for collecting floating waste from rivers.">Dự án thuyền không người lái phục vụ thu gom rác nổi trên sông.</p>
+    <p class="project-tech">Robotics · Autonomous systems</p>
+   </article>
+   <article>
+    <h3 data-en="Automated workpiece feeder">Máy cấp phôi tự động</h3>
+    <p data-en="An industrial automation project for feeding workpieces into a production process.">Dự án tự động hóa khâu đưa phôi vào quy trình sản xuất.</p>
+    <p class="project-tech" data-en="PLC · Mechanical design">PLC · Thiết kế cơ khí</p>
+   </article>
   </div>
-  <div class="proj-vis" aria-hidden="true"><svg viewBox="0 0 320 240">
-   <path class="s" d="M30 160h260M30 184h260"/><circle class="s gear" cx="46" cy="172" r="12"/><circle class="s gear" cx="274" cy="172" r="12"/>
-   <g class="boxes"><rect class="s" x="70" y="126" width="34" height="34" rx="4"/><rect class="s" x="140" y="126" width="34" height="34" rx="4"/><rect class="s" x="210" y="126" width="34" height="34" rx="4"/></g>
-   <path class="s" d="M60 40h200M160 40v40"/><path class="s arm" d="M146 80h28v16h-28z"/>
-  </svg></div>
- </article>
- <div class="h-end"></div>
-</div></div></section>
+ </details>
+</div></section>
 
 <!-- ================= AWARDS ================= -->
 <section id="awards"><div class="wrap">
@@ -542,25 +622,29 @@ footer a:hover{color:var(--teal)}
  <div class="awards-head"><p class="rv" data-en="Recognition from national startup competitions, investors and university innovation programs.">Ghi nhận từ các cuộc thi khởi nghiệp quốc gia, nhà đầu tư và chương trình đổi mới sáng tạo của các trường đại học.</p></div>
  <figure class="team-band rv"><div class="tb-img"><img src="assets/photos/anhtapthe.jpg" loading="lazy" alt="Đội BioTrackers cùng các bảng giải thưởng: SV-Startup, Sáng tạo trẻ, Samsung, Kawai, VentureX, I-STARTUP" data-en-alt="The BioTrackers team with their award boards: SV-Startup, Youth Innovation, Samsung, Kawai, VentureX, I-STARTUP"></div>
   <figcaption><span class="mono" data-en="BioTrackers team">Đội BioTrackers</span><b data-en="One product, many podiums.">Một sản phẩm, nhiều bục vinh quang.</b></figcaption></figure>
- <!-- Ảnh giải thưởng nằm trong assets/photos/ và assets/awards/. -->
  <ul class="awards">
-  <li class="award feat"><button class="award-media" type="button"><img src="assets/photos/SvStartup.jpg" style="object-position:50% 55%" loading="lazy" alt="Đội BioTrackers nhận Giải Nhất SV-Startup Quốc gia 2026 trên sân khấu" data-en-alt="BioTrackers receiving 1st Prize at National SV-Startup 2026 on stage"><span class="award-yr">2026</span><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>
+  <li class="award"><button class="award-media" type="button"><img src="assets/photos/SvStartup.jpg" style="object-position:50% 55%" loading="lazy" alt="Đội BioTrackers nhận Giải Nhất SV-Startup Quốc gia 2026 trên sân khấu" data-en-alt="BioTrackers receiving 1st Prize at National SV-Startup 2026 on stage"><span class="award-yr">2026</span><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>
    <div class="award-txt"><span class="rank" data-en="1st Prize">Giải Nhất</span><b data-en="National SV-Startup 2026">SV-Startup Quốc gia 2026</b><span data-en="Healthcare, Life &amp; Well-being track">Bảng Y tế, Đời sống &amp; Sức khỏe</span></div></li>
+  <li class="award"><button class="award-media" type="button"><img src="assets/photos/sangtaotre.jpg" style="object-position:50% 60%" loading="lazy" alt="Đội BioTrackers nhận giải Quán quân Sáng tạo trẻ 2025" data-en-alt="BioTrackers named champion of Youth Innovation 2025"><span class="award-yr">2025</span><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>
+   <div class="award-txt"><span class="rank" data-en="Champion">Quán quân</span><b data-en="Youth Innovation Competition 2025">Cuộc thi Sáng tạo trẻ 2025</b><span>HUST</span></div></li>
   <li class="award"><button class="award-media" type="button"><img src="assets/photos/venturex.jpg" style="object-position:50% 40%" loading="lazy" alt="Đội BioTrackers nhận Investors’ Choice Award tại VentureX" data-en-alt="BioTrackers receiving the Investors’ Choice Award at VentureX"><span class="award-yr">2026</span><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>
    <div class="award-txt"><span class="rank" data-en="Investor’s Choice · Top award">Nhà đầu tư lựa chọn · Giải cao nhất</span><b>VentureX Incubation Program 2026</b><span>VinUniversity</span></div></li>
+ </ul>
+ <details class="disclosure">
+  <summary><span class="more-label" data-en="See more awards">Xem thêm thành tích</span><span class="less-label" data-en="Show fewer awards">Thu gọn thành tích</span></summary>
+  <ul class="awards">
   <li class="award"><button class="award-media" type="button"><img src="assets/photos/univentures.jpg" style="object-position:50% 55%" loading="lazy" alt="Các thành viên đội tại Block71" data-en-alt="Team members at Block71"><span class="award-yr">2026</span><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>
    <div class="award-txt"><span class="rank" data-en="Top 30 teams">Top 30 đội</span><b>UniVentures 2026</b><span>Block71 &amp; National University of Singapore</span></div></li>
   <li class="award"><button class="award-media" type="button"><img src="assets/photos/kawai.jpg" style="object-position:50% 45%" loading="lazy" alt="Đội BioTrackers cầm bảng giải Kawai Startup Fair 2026 tại gian hàng ReTrack" data-en-alt="BioTrackers holding the Kawai Startup Fair 2026 award at the ReTrack booth"><span class="award-yr">2026</span><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>
    <div class="award-txt"><span class="rank" data-en="Investor’s Choice">Nhà đầu tư lựa chọn</span><b data-en="Kawai Startup 2026">Khởi nghiệp cùng Kawai 2026</b><span data-en="Foreign Trade University (FTU)">Đại học Ngoại thương (FTU)</span></div></li>
   <li class="award"><button class="award-media" type="button"><img src="assets/photos/istartup.jpg" style="object-position:50% 45%" loading="lazy" alt="Đội nhận giải Quý quân I-STARTUP 2026" data-en-alt="The team receiving 3rd place at I-STARTUP 2026"><span class="award-yr">2026</span><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>
    <div class="award-txt"><span class="rank" data-en="3rd Place">Quý quân</span><b>I-STARTUP 2026</b></div></li>
-  <li class="award wide"><button class="award-media" type="button"><img src="assets/photos/sangtaotre.jpg" style="object-position:50% 60%" loading="lazy" alt="Đội BioTrackers nhận giải Quán quân Sáng tạo trẻ 2025" data-en-alt="BioTrackers named champion of Youth Innovation 2025"><span class="award-yr">2025</span><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>
-   <div class="award-txt"><span class="rank" data-en="Champion">Quán quân</span><b data-en="Youth Innovation Competition 2025">Cuộc thi Sáng tạo trẻ 2025</b><span>HUST</span></div></li>
   <li class="award"><button class="award-media" type="button"><img src="assets/photos/samsung.jpg" style="object-position:50% 50%" loading="lazy" alt="Đội nhận Giải Ba Samsung Innovation Tech Challenge 2025" data-en-alt="The team receiving 3rd Prize at Samsung Innovation Tech Challenge 2025"><span class="award-yr">2025</span><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>
    <div class="award-txt"><span class="rank" data-en="3rd Prize">Giải Ba</span><b>Samsung Innovation Tech Challenge 2025</b></div></li>
-  <li class="award"><button class="award-media" type="button"><img src="assets/awards/bk-ecogreen-2024.svg" loading="lazy" alt="Hình minh họa giải Á quân BK EcoGreen 2024" data-en-alt="Illustration for 1st Runner-up, BK EcoGreen 2024"><span class="award-yr">2024</span><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>
+  <li class="award"><div class="award-year" aria-hidden="true">2024</div>
    <div class="award-txt"><span class="rank" data-en="1st Runner-up">Á quân</span><b>BK EcoGreen 2024</b><span data-en="Hanoi University of Science and Technology (HUST)">Đại học Bách khoa Hà Nội (HUST)</span></div></li>
- </ul>
+  </ul>
+ </details>
 </div></section>
 
 <!-- ================= PRESS ================= -->
@@ -574,13 +658,18 @@ footer a:hover{color:var(--teal)}
  </a>
  <ul class="press-list">
   <li><a class="press-row" href="https://vtv.vn/cuoc-thi-sang-tao-tre-giup-sinh-vien-dai-hoc-bach-khoa-ha-noi-buoc-ra-gan-thuc-tien-hon-100260121152323946.htm" target="_blank" rel="noopener"><span class="pr-src">VTV.vn</span><span class="pr-title">Cuộc thi “Sáng tạo trẻ” giúp sinh viên Đại học Bách Khoa Hà Nội bước ra gần thực tiễn hơn</span><span class="pr-date mono">21.01.2026</span><span class="pr-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a></li>
+  <li><a class="press-row" href="https://tuoitre.vn/sinh-vien-che-tao-he-thong-ho-tro-nguoi-bi-dot-quy-phuc-hoi-dinh-gia-100-trieu-dong-san-pham-20251225202614623.htm" target="_blank" rel="noopener"><span class="pr-src">Tuổi Trẻ</span><span class="pr-title">Sinh viên chế tạo hệ thống hỗ trợ người bị đột quỵ phục hồi, định giá 100 triệu đồng/sản phẩm</span><span class="pr-date mono">25.12.2025</span><span class="pr-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a></li>
+ </ul>
+ <details class="disclosure">
+  <summary><span class="more-label" data-en="See more coverage">Xem thêm bài báo</span><span class="less-label" data-en="Show fewer articles">Thu gọn bài báo</span></summary>
+  <ul class="press-list">
   <li><a class="press-row" href="https://hanoionline.vn/sinh-vien-sang-che-he-thong-phuc-hoi-cho-nguoi-dot-quy-378330.htm" target="_blank" rel="noopener"><span class="pr-src">Hà Nội Online</span><span class="pr-title">Sinh viên sáng chế hệ thống phục hồi cho người đột quỵ</span><span class="pr-date mono">27.12.2025</span><span class="pr-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a></li>
   <li><a class="press-row" href="https://vnexpress.net/sinh-vien-sang-che-he-thong-phuc-hoi-cho-nguoi-dot-quy-gia-100-trieu-dong-4998377.html" target="_blank" rel="noopener"><span class="pr-src">VnExpress</span><span class="pr-title">Sinh viên sáng chế hệ thống phục hồi cho người đột quỵ giá 100 triệu đồng</span><span class="pr-date mono">26.12.2025</span><span class="pr-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a></li>
   <li><a class="press-row" href="https://vietnamnet.vn/sinh-vien-che-he-thong-ho-tro-phuc-hoi-cho-nguoi-dot-quy-gia-100-trieu-dong-2476132.html" target="_blank" rel="noopener"><span class="pr-src">VietNamNet</span><span class="pr-title">Sinh viên chế hệ thống hỗ trợ phục hồi cho người đột quỵ giá 100 triệu đồng</span><span class="pr-date mono">26.12.2025</span><span class="pr-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a></li>
   <li><a class="press-row" href="https://doisongphapluat.nguoiduatin.vn/moi-nam-200-000-ca-dot-quy-sinh-vien-viet-che-tao-tro-ly-ai-phuc-hoi-van-dong-gia-chi-100-trieu-dong-bo-a602253.html" target="_blank" rel="noopener"><span class="pr-src">Đời sống &amp; Pháp luật</span><span class="pr-title">Mỗi năm 200.000 ca đột quỵ, sinh viên Việt chế tạo “trợ lý AI” phục hồi vận động, giá chỉ 100 triệu đồng/bộ</span><span class="pr-date mono">26.12.2025</span><span class="pr-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a></li>
-  <li><a class="press-row" href="https://tuoitre.vn/sinh-vien-che-tao-he-thong-ho-tro-nguoi-bi-dot-quy-phuc-hoi-dinh-gia-100-trieu-dong-san-pham-20251225202614623.htm" target="_blank" rel="noopener"><span class="pr-src">Tuổi Trẻ</span><span class="pr-title">Sinh viên chế tạo hệ thống hỗ trợ người bị đột quỵ phục hồi, định giá 100 triệu đồng/sản phẩm</span><span class="pr-date mono">25.12.2025</span><span class="pr-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a></li>
   <li><a class="press-row" href="https://hust.edu.vn/vi/news/khoa-hoc-cong-nghe-dmst/dai-hoc-bach-khoa-ha-noi-kien-tao-be-phong-vung-chac-cho-ky-lan-cong-nghe-tuong-lai-655742.html" target="_blank" rel="noopener"><span class="pr-src">HUST</span><span class="pr-title">Đại học Bách khoa Hà Nội kiến tạo bệ phóng vững chắc cho “kỳ lân” công nghệ tương lai</span><span class="pr-date mono">25.12.2025</span><span class="pr-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a></li>
- </ul>
+  </ul>
+ </details>
 </div></section>
 
 <!-- ================= CONTACT ================= -->
@@ -589,6 +678,10 @@ footer a:hover{color:var(--teal)}
  <p class="contact-big"><span class="mask ln"><span data-en="Let’s build">Cùng tạo ra</span></span><span class="mask ln"><span data-en="something useful.">điều hữu ích.</span></span></p>
  <p class="rv" style="color:var(--mute);max-width:52ch;margin:0 0 30px" data-en="For collaboration, research or university partnerships, email me directly.">Để trao đổi hợp tác, nghiên cứu hoặc làm việc với nhà trường, vui lòng gửi email trực tiếp.</p>
  <a class="mail magnetic rv" href="mailto:chienpq12.work@gmail.com"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></i>chienpq12.work@gmail.com</a>
+ <div class="btns contact-actions">
+  <a class="btn alt" href="assets/phan-quoc-chien-cv-vi.pdf" data-en-href="assets/phan-quoc-chien-cv-en.pdf" download><span data-en="Download CV">Tải CV</span></a>
+  <a class="btn alt" href="https://www.linkedin.com/in/phan-chi%E1%BA%BFn-621395321/" target="_blank" rel="noopener">LinkedIn</a>
+ </div>
  <div class="contact-meta">
   <div class="rv"><span class="mono" data-en="Phone">Điện thoại</span><a href="tel:+84877924628">(+84) 877 924 628</a></div>
   <div class="rv"><span class="mono" data-en="Based in">Nơi ở</span><span class="v" data-en="Hanoi, Vietnam">Hà Nội, Việt Nam</span></div>
@@ -611,15 +704,17 @@ var hasG=!!(window.gsap&&window.ScrollTrigger);
 var lenis=null;
 
 /* ---------- language ---------- */
-var T=$$('[data-en]'),I=$$('[data-en-alt]'),B=$$('.lang button');
+var T=$$('[data-en]'),I=$$('[data-en-alt]'),B=$$('.lang button'),D=$$('[data-en-href]');
 T.forEach(function(e){e.dataset.vi=e.innerHTML});
 I.forEach(function(e){e.dataset.viAlt=e.alt});
+D.forEach(function(e){e.dataset.viHref=e.getAttribute('href')});
 function setLang(l,save){
  root.lang=l;
  T.forEach(function(e){e.innerHTML=l==='en'?e.dataset.en:e.dataset.vi});
  I.forEach(function(e){e.alt=l==='en'?e.dataset.enAlt:e.dataset.viAlt});
+ D.forEach(function(e){e.setAttribute('href',l==='en'?e.dataset.enHref:e.dataset.viHref)});
  B.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});
- document.title=l==='en'?'Chien Quoc Phan — Mechatronics · Robotics · Wearable Biomedical Devices':'Phan Quốc Chiến — Kỹ sư Cơ điện tử · Robotics · Thiết bị đeo y sinh';
+ document.title=l==='en'?'Chien Quoc Phan — HUST Mechatronics Student · ReTrack Founder':'Phan Quốc Chiến — Sinh viên Cơ điện tử HUST · Founder ReTrack';
  if(save)try{localStorage.setItem('lang',l)}catch(e){}
  if(hasG)requestAnimationFrame(function(){ScrollTrigger.refresh()});
 }
@@ -634,7 +729,7 @@ $$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(ev){
  var id=a.getAttribute('href');closeMenu();
  if(!lenis||id.length<2)return;
  var t=$(id);if(!t)return;ev.preventDefault();
- lenis.scrollTo(id==='#top'?0:t,{offset:id==='#top'?0:-10,duration:1.4});
+ lenis.scrollTo(id==='#top'?0:t,{offset:id==='#top'?0:-76,duration:1.4});
  if(id==='#main'){t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}
 })});
 
@@ -674,15 +769,8 @@ function splitChars(el){
  var txt=el.textContent;el.textContent='';
  return Array.from(txt).map(function(c){var s=document.createElement('span');s.className='ch';s.innerHTML=c===' '?'&nbsp;':c;el.appendChild(s);return s});
 }
-function splitWords(el){
- (function walk(node){Array.prototype.slice.call(node.childNodes).forEach(function(n){
-  if(n.nodeType===3){var f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(p){if(!p)return;if(/^\s+$/.test(p))f.appendChild(document.createTextNode(p));else{var s=document.createElement('span');s.className='w';s.textContent=p;f.appendChild(s)}});n.replaceWith(f)}
-  else if(n.nodeType===1)walk(n);
- })})(el);
- return $$('.w',el);
-}
-
 /* ---------- preloader + hero intro ---------- */
+if(matchMedia('(min-width: 901px)').matches){
 var nameChars=[];$$('.hero h1 .ln').forEach(function(l){nameChars=nameChars.concat(splitChars(l))});
 var heroIns=$$('.hero .h-in');
 gsap.set(nameChars,{yPercent:115});
@@ -722,6 +810,10 @@ gsap.to('.badge',{y:-10,duration:2.4,ease:'sine.inOut',yoyo:true,repeat:-1,delay
 gsap.to('.photo-frame img',{yPercent:-12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
 gsap.to('.hero-txt',{y:-80,autoAlpha:.2,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
 gsap.to('.photo',{y:60,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+}else{
+ if(pre)pre.remove();
+ if(lenis)lenis.start();
+}
 
 /* mouse glow */
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){
@@ -778,11 +870,7 @@ $$('.sec-head').forEach(function(h){
 /* generic reveal */
 ScrollTrigger.batch('.rv',{start:'top 88%',once:true,onEnter:function(els){gsap.from(els,{y:50,autoAlpha:0,duration:1,stagger:.1,ease:'power3.out'})}});
 
-/* ---------- about: statement word highlight ---------- */
-$$('.statement').forEach(function(st){
- var w=splitWords(st);
- gsap.fromTo(w,{opacity:.14},{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:st,start:'top 80%',end:'bottom 45%',scrub:true}});
-});
+/* ---------- about ---------- */
 gsap.from('.skills .chip',{scale:.6,autoAlpha:0,duration:.5,stagger:.04,ease:'back.out(2)',scrollTrigger:{trigger:'.skills',start:'top 80%'}});
 gsap.from('.stat',{y:40,autoAlpha:0,duration:.9,stagger:.1,ease:'power3.out',scrollTrigger:{trigger:'.stats',start:'top 85%'}});
 $$('.stat .num').forEach(function(n){
@@ -804,39 +892,6 @@ gsap.set('.sig path',{strokeDasharray:1,strokeDashoffset:1});
 gsap.to('.sig path',{strokeDashoffset:0,stagger:.2,ease:'none',scrollTrigger:{trigger:'.signals',start:'top 85%',end:'bottom 45%',scrub:1}});
 gsap.from('.signals',{y:80,rotate:2,autoAlpha:0,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:'.signals',start:'top 90%'}});
 
-/* ---------- projects: horizontal scroll (desktop) ---------- */
-var mm=gsap.matchMedia();
-mm.add('(min-width: 901px)',function(){
- root.classList.add('h-mode');
- var track=$('.h-track');
- function dist(){return Math.max(0,track.scrollWidth-window.innerWidth)}
- var tween=gsap.to(track,{x:function(){return -dist()},ease:'none',scrollTrigger:{trigger:'#projects',pin:'.h-pin',start:'top top',end:function(){return '+='+dist()},scrub:1,invalidateOnRefresh:true,anticipatePin:1}});
- $$('.proj').forEach(function(p){
-  gsap.from(p,{rotate:4,y:60,scale:.92,autoAlpha:.3,ease:'none',scrollTrigger:{trigger:p,containerAnimation:tween,start:'left 100%',end:'left 55%',scrub:true}});
-  var v=$('.proj-vis svg',p)||$('.proj-vis img',p);gsap.fromTo(v,{xPercent:v.tagName==='IMG'?0:18,scale:v.tagName==='IMG'?1.25:1},{xPercent:v.tagName==='IMG'?0:-18,scale:1,ease:'none',scrollTrigger:{trigger:p,containerAnimation:tween,start:'left right',end:'right left',scrub:true}});
- });
- return function(){root.classList.remove('h-mode')};
-});
-mm.add('(max-width: 900px)',function(){
- $$('.proj').forEach(function(p){gsap.from(p,{y:70,autoAlpha:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:p,start:'top 88%'}})});
-});
-/* project svg idle motion */
-gsap.to('.pulse-dot',{scale:1.6,transformOrigin:'50% 50%',duration:.8,yoyo:true,repeat:-1,ease:'sine.inOut'});
-gsap.to('.radar',{opacity:.1,duration:1.2,yoyo:true,repeat:-1,ease:'sine.inOut'});
-gsap.to('.wave',{x:-16,duration:2,yoyo:true,repeat:-1,ease:'sine.inOut'});
-gsap.to('.wave2',{x:14,duration:2.4,yoyo:true,repeat:-1,ease:'sine.inOut'});
-gsap.fromTo('.boxes',{x:-40},{x:40,duration:3,repeat:-1,ease:'none'});
-gsap.to('.arm',{y:26,duration:.75,yoyo:true,repeat:-1,ease:'power2.inOut'});
-
-/* ---------- awards ---------- */
-$$('.award').forEach(function(a,i){
- var tl=gsap.timeline({scrollTrigger:{trigger:a,start:'top 88%'}});
- tl.from(a,{y:80,autoAlpha:0,duration:1,ease:'power3.out',delay:(i%3)*.08})
-   .from($('.award-media',a),{clipPath:'inset(100% 0% 0% 0%)',duration:1.2,ease:'expo.inOut'},'<')
-   .from($('.award-media img',a),{scale:1.35,duration:1.6,ease:'expo.out'},'<.2')
-   .from($('.award-yr',a),{autoAlpha:0,y:-10,duration:.5},'-=.8');
-});
-
 /* ---------- photos parallax ---------- */
 gsap.fromTo('.tb-img',{yPercent:-8},{yPercent:8,ease:'none',scrollTrigger:{trigger:'.team-band',start:'top bottom',end:'bottom top',scrub:true}});
 gsap.from('.team-band figcaption > *',{y:40,autoAlpha:0,stagger:.12,duration:1,ease:'power3.out',scrollTrigger:{trigger:'.team-band',start:'top 65%'}});
@@ -846,13 +901,13 @@ gsap.from('.res-photo',{clipPath:'inset(0% 0% 100% 0%)',duration:1.3,ease:'expo.
 /* ---------- press ---------- */
 gsap.from('.outlets span',{y:20,autoAlpha:0,stagger:.06,duration:.6,ease:'power2.out',scrollTrigger:{trigger:'.outlets',start:'top 90%'}});
 gsap.from('.pf-quote',{y:40,autoAlpha:0,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:'.press-feat',start:'top 75%'}});
-gsap.from('.press-list li',{x:-40,autoAlpha:0,duration:.8,stagger:.08,ease:'power3.out',scrollTrigger:{trigger:'.press-list',start:'top 85%'}});
 
 /* ---------- contact ---------- */
 var cb=gsap.timeline({scrollTrigger:{trigger:'.contact-big',start:'top 85%'}});
 cb.from('.contact-big .ln > span',{yPercent:110,duration:1.2,stagger:.12,ease:'expo.out'});
 gsap.from('.mail i',{rotate:-180,scale:0,duration:1,ease:'back.out(1.7)',scrollTrigger:{trigger:'.mail',start:'top 90%'}});
 
+$$('.disclosure').forEach(function(d){d.addEventListener('toggle',function(){ScrollTrigger.refresh()})});
 window.addEventListener('load',function(){ScrollTrigger.refresh()});
 })();
 </script>
