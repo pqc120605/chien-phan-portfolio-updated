@@ -64,7 +64,7 @@ header.nav.solid{background:rgba(6,15,23,.78);backdrop-filter:blur(12px);-webkit
 .brand i{width:30px;height:30px;border-radius:8px;background:var(--teal);display:grid;place-items:center}
 .brand i svg{width:20px;height:20px}
 .nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
-.nav ul a{display:block;color:var(--mute);text-decoration:none;font-size:14.5px;padding:7px 12px;border-radius:999px;transition:color .25s,background .25s}
+.nav ul a{display:block;color:var(--mute);text-decoration:none;font-size:14.5px;padding:7px 12px;border-radius:999px;white-space:nowrap;transition:color .25s,background .25s}
 .nav ul a:hover{color:var(--ink)}
 .nav ul a.active{color:#04141c;background:var(--teal)}
 .nav-right{display:flex;align-items:center;gap:10px}
@@ -72,7 +72,7 @@ header.nav.solid{background:rgba(6,15,23,.78);backdrop-filter:blur(12px);-webkit
 .lang button{font:500 13px var(--f3);border:0;background:none;color:var(--mute);padding:5px 11px;border-radius:999px;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .menu-toggle{display:none;border:1px solid var(--line2);border-radius:999px;background:none;color:var(--ink);padding:7px 14px;font:500 14px var(--f2);cursor:pointer}
-@media(max-width:900px){
+@media(max-width:1080px){
  header.nav.hide{transform:none}
  .menu-toggle,.lang button{min-height:44px;min-width:44px}
  .menu-toggle{display:inline-flex;align-items:center;justify-content:center;padding:5px 10px}
@@ -82,7 +82,7 @@ header.nav.solid{background:rgba(6,15,23,.78);backdrop-filter:blur(12px);-webkit
  .lang button{padding:3px 6px}
  .brand{gap:6px;font-size:15px}
  .brand i{width:27px;height:27px;flex:none}
- .nav nav{position:fixed;inset:66px 0 auto 0;background:rgba(6,15,23,.97);border-bottom:1px solid var(--line);padding:10px var(--gut) 20px;display:none}
+ .nav nav{position:fixed;inset:66px 0 auto 0;max-height:calc(100dvh - 66px);overflow-y:auto;overscroll-behavior:contain;background:rgba(6,15,23,.97);border-bottom:1px solid var(--line);padding:10px var(--gut) 20px;display:none}
  .nav nav.open{display:block}
  .nav ul{flex-direction:column}
  .nav ul a{font-size:18px;padding:12px 0;border-radius:0;border-bottom:1px solid var(--line)}
@@ -205,11 +205,12 @@ h3{font:700 clamp(20px,2vw,24px)/1.25 var(--f1);margin:0;letter-spacing:-.01em}
 .exp>*{min-width:0}
 .exp{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,90px);align-items:start}
 .exp-side{position:sticky;top:110px}
-.exp-side .sec-head h2{font-size:clamp(40px,5.2vw,76px)}
+.exp-side .sec-head h2{font-size:clamp(40px,4.8vw,68px)}
 .exp-side p{color:var(--mute);max-width:36ch;margin:0 0 28px}
-.exp-count{font:800 clamp(80px,10vw,140px)/.9 var(--f1);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px var(--line2);display:flex;align-items:flex-end;gap:6px}
+.exp-count{display:flex;align-items:baseline;gap:8px 12px;flex-wrap:wrap}
+.exp-count-value{font:800 clamp(72px,8.5vw,128px)/.9 var(--f1);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px var(--line2);white-space:nowrap}
 .exp-count b{color:var(--teal);-webkit-text-stroke:0;display:inline-block;min-width:1.1ch}
-.exp-count small{font:500 14px var(--f3);color:var(--dim);margin-left:8px;-webkit-text-stroke:0;padding-bottom:12px}
+.exp-count small{font:500 14px var(--f3);color:var(--mute);white-space:nowrap}
 .tl{padding:0 0 0 38px;position:relative}.tl-list{list-style:none;margin:0;padding:0}
 .tl::before,.tl-fill{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line2)}
 .tl-fill{background:var(--teal);transform-origin:top;transform:scaleY(0);box-shadow:0 0 12px var(--teal)}
@@ -386,6 +387,10 @@ footer a:hover{color:var(--teal)}
  .contact-meta{margin-top:24px}
  .mail{padding:12px;border-radius:20px}
 }
+@media(max-width:360px){
+ .sec-head{grid-template-columns:1fr;gap:8px}
+ .sec-head .sec-num{padding-bottom:0}
+}
 </style>
 </head>
 <body>
@@ -402,7 +407,7 @@ footer a:hover{color:var(--teal)}
 
 <header class="nav"><div class="wrap">
 <a class="brand" href="#top"><i aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M6 34h14l6-18 10 32 7-22 4 8h11" fill="none" stroke="#04141c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Phan Quốc Chiến</a>
-<nav id="site-menu" aria-label="Menu chính"><ul>
+<nav id="site-menu" aria-label="Menu chính" data-lenis-prevent><ul>
 <li><a href="#about" data-en="About">Giới thiệu</a></li>
 <li><a href="#experience" data-en="Experience">Kinh nghiệm</a></li>
 <li><a href="#research" data-en="Research">Nghiên cứu</a></li>
@@ -486,7 +491,7 @@ footer a:hover{color:var(--teal)}
  <div class="exp-side">
   <div class="sec-head" style="margin-bottom:28px"><span class="sec-num mono">02 /</span><span class="mask"><h2 data-en="Experience">Kinh nghiệm</h2></span><div class="rule"></div></div>
   <p class="rv" data-en="From a university robotics club to a biomedical lab, a health-tech startup and an energy technology company.">Từ CLB robotics ở trường, phòng lab cơ y sinh, startup công nghệ y tế đến doanh nghiệp công nghệ năng lượng.</p>
-  <div class="exp-count" aria-hidden="true"><b id="exp-n">01</b>/04<small data-en="roles">vai trò</small></div>
+  <div class="exp-count" aria-hidden="true"><span class="exp-count-value"><b id="exp-n">01</b>/04</span><small data-en="roles">vai trò</small></div>
  </div>
  <div class="tl"><div class="tl-fill" aria-hidden="true"></div>
  <ol class="tl-list">
@@ -494,15 +499,21 @@ footer a:hover{color:var(--teal)}
    <span class="yr mono">2026 — <span data-en="present">nay</span></span>
    <h3>Engineer</h3><p class="org" data-en="VolNexus Energy Technology Joint Stock Company">Công ty Cổ phần Công nghệ Năng lượng VolNexus</p>
    <ul class="pts">
-    <li data-en="Shaping product strategy and roadmaps for smart EV charging stations, energy management in industrial parks, and solar power solutions.">Định hình chiến lược và lộ trình sản phẩm cho các giải pháp trạm sạc xe điện thông minh, quản lý điện năng khu công nghiệp và điện mặt trời.</li>
-    <li data-en="Working on BESS integration and Dynamic Load Management systems.">Làm việc với tích hợp BESS và hệ thống Dynamic Load Management.</li>
-    <li data-en="Managing the product lifecycle from concept to deployment.">Quản lý vòng đời sản phẩm từ ý tưởng đến triển khai.</li>
+    <li data-en="Researching technologies and defining product lines and roadmaps for smart EV charging, industrial park energy management, and solar power.">Nghiên cứu công nghệ, định hình các dòng sản phẩm và lộ trình phát triển cho trạm sạc xe điện thông minh, quản lý điện năng khu công nghiệp và điện mặt trời.</li>
+    <li data-en="Running day-to-day R&amp;D team operations and coordinating product development from concept through deployment.">Vận hành đội ngũ R&amp;D và điều phối quá trình phát triển sản phẩm từ ý tưởng đến triển khai.</li>
+    <li data-en="Contributing to battery energy storage system (BESS) integration and dynamic load management.">Tham gia tích hợp hệ thống lưu trữ năng lượng bằng pin (BESS) và quản lý tải động.</li>
    </ul>
   </div></li>
   <li class="tl-item"><span class="tl-dot"></span><div class="tl-card">
    <span class="yr mono">2025 — <span data-en="present">nay</span></span>
    <h3>Founder — ReTrack</h3><p class="org" data-en="Intelligent rehabilitation monitoring system · Team leader of BioTrackers">Hệ thống theo dõi phục hồi chức năng thông minh · Trưởng nhóm BioTrackers</p>
-   <ul class="pts"><li data-en="Founded ReTrack and grew the team from 4 to 8 members.">Sáng lập ReTrack và phát triển đội ngũ từ 4 lên 8 thành viên.</li><li data-en="Designed a multi-sensor architecture (IMU, EMG, ECG).">Thiết kế kiến trúc đa cảm biến (IMU, EMG, ECG).</li><li data-en="Led hardware design and wearable integration.">Phụ trách thiết kế phần cứng và tích hợp thiết bị đeo.</li><li data-en="Collaborated with clinicians for validation.">Phối hợp với bác sĩ lâm sàng để kiểm chứng.</li><li data-en="Received investment offers for ReTrack from BKFund and the Hanoi Department of Science and Technology.">Nhận được đề nghị đầu tư cho ReTrack từ BKFund và Sở Khoa học và Công nghệ Hà Nội.</li></ul>
+   <ul class="pts">
+    <li data-en="Founded ReTrack and built a team with the skills needed to develop the project.">Sáng lập ReTrack và xây dựng đội ngũ phù hợp để phát triển dự án.</li>
+    <li data-en="Designed a multi-sensor architecture (IMU, EMG, ECG).">Thiết kế kiến trúc đa cảm biến (IMU, EMG, ECG).</li>
+    <li data-en="Led hardware design and wearable integration.">Phụ trách thiết kế phần cứng và tích hợp thiết bị đeo.</li>
+    <li data-en="Collaborated with clinicians for validation.">Phối hợp với bác sĩ lâm sàng để kiểm chứng.</li>
+    <li data-en="Received investment offers for ReTrack from BKFund and the Hanoi Department of Science and Technology.">Nhận được đề nghị đầu tư cho ReTrack từ BKFund và Sở Khoa học và Công nghệ Hà Nội.</li>
+   </ul>
   </div></li>
   <li class="tl-item"><span class="tl-dot"></span><div class="tl-card">
    <span class="yr mono">2024 — 2026</span>
@@ -565,7 +576,7 @@ footer a:hover{color:var(--teal)}
     </div>
     <div>
      <h4 data-en="My contribution">Phần mình phụ trách</h4>
-     <p data-en="I founded ReTrack and grew the team from 4 to 8 members. I led hardware design and wearable integration and worked with clinicians to evaluate the prototype.">Mình sáng lập ReTrack và xây dựng đội ngũ từ 4 lên 8 thành viên. Mình phụ trách thiết kế phần cứng, tích hợp thiết bị đeo và phối hợp với bác sĩ để đánh giá nguyên mẫu.</p>
+     <p data-en="I founded ReTrack and built a team with the skills needed to develop the project. I led hardware design and wearable integration and worked with clinicians to evaluate the prototype.">Mình sáng lập ReTrack và xây dựng đội ngũ phù hợp để phát triển dự án. Mình phụ trách thiết kế phần cứng, tích hợp thiết bị đeo và phối hợp với bác sĩ để đánh giá nguyên mẫu.</p>
     </div>
    </div>
 
@@ -683,6 +694,7 @@ footer a:hover{color:var(--teal)}
  <div class="btns contact-actions">
   <a class="btn alt" href="assets/phan-quoc-chien-cv-vi.pdf" data-en-href="assets/phan-quoc-chien-cv-en.pdf" download><span data-en="Download CV">Tải CV</span></a>
   <a class="btn alt" href="https://www.linkedin.com/in/phan-chi%E1%BA%BFn-621395321/" target="_blank" rel="noopener">LinkedIn</a>
+  <a class="btn alt" href="https://www.facebook.com/phan.chien.789760" target="_blank" rel="noopener">Facebook</a>
  </div>
  <div class="contact-meta">
   <div class="rv"><span class="mono" data-en="Phone">Điện thoại</span><a href="tel:+84877924628">(+84) 877 924 628</a></div>
